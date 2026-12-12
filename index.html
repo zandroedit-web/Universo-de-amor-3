@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una Galaxia de Amor para Ti</title>
+<style>
+:root{--pink:#ff4ca4;--soft:#ffb4d7;--wine:#210916}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030207;color:#fff;font-family:Georgia,'Times New Roman',serif}
+body{background:radial-gradient(ellipse at 50% 48%,#240b1d 0%,#09050d 48%,#020106 100%)}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 35%,#030107bb 100%)}
+.screen{position:fixed;inset:0;display:grid;place-items:center;padding:20px;transition:opacity .8s,transform .8s}
+.card{width:min(92vw,440px);padding:30px 24px 28px;text-align:center;border:1px solid #6c344f;border-radius:18px;background:linear-gradient(145deg,rgba(26,4,15,.94),rgba(8,3,9,.96));box-shadow:0 0 45px #e94d9430,inset 0 0 25px #e94d9415;backdrop-filter:blur(8px)}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.04;margin:0 0 22px;text-shadow:0 0 22px #ff8fc5}
+.bunnies{height:110px;display:grid;place-items:center;font-size:66px;filter:drop-shadow(0 0 14px #ff9ecb);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.sub{font:10px Arial,sans-serif;letter-spacing:2.5px;color:#e8b6ce;margin:18px 0 20px}
+button{border:1px solid #f59bc3;color:white;background:linear-gradient(100deg,#a83e70,#f18db8);border-radius:40px;padding:14px 23px;font:700 10px Arial,sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 0 22px #ef5c9b55;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.13)}
+#enter{min-width:220px}
+.hidden{opacity:0;pointer-events:none;transform:scale(.97)}
+#universe{position:fixed;inset:0;z-index:3;opacity:0;pointer-events:none;transition:opacity 1s}
+#universe.active{opacity:1;pointer-events:auto}
+.heading{position:absolute;top:6%;width:100%;text-align:center;font-size:clamp(21px,5vw,32px);text-shadow:0 0 18px #fa4a9d}
+.heading small{display:block;font:10px Arial,sans-serif;letter-spacing:3px;color:#f5a6cc;margin-top:8px}
+.words{position:absolute;inset:0;pointer-events:none}
+.word{position:absolute;color:#ffb1d5;text-shadow:0 0 12px #ff2793;font:700 11px Arial,sans-serif;letter-spacing:2px;animation:drift 4s ease-in-out infinite}
+.word:nth-child(1){top:25%;left:10%}.word:nth-child(2){top:27%;right:9%}.word:nth-child(3){bottom:27%;left:8%}.word:nth-child(4){bottom:25%;right:8%}.word:nth-child(5){bottom:12%;left:50%;transform:translateX(-50%)}
+@keyframes drift{50%{translate:0 -10px}}
+.hotspots{position:absolute;inset:0}
+.hotspots button{position:absolute;padding:10px 13px;font-size:9px;letter-spacing:1px;background:#401329dd;border-color:#d85b96;white-space:nowrap}
+.hotspots button:nth-child(1){top:19%;left:5%}.hotspots button:nth-child(2){top:19%;right:5%}
+.hotspots button:nth-child(3){top:48%;left:3%}.hotspots button:nth-child(4){top:48%;right:3%}
+.hotspots button:nth-child(5){bottom:15%;left:10%}.hotspots button:nth-child(6){bottom:15%;right:10%}
+.modal{position:fixed;inset:0;background:#030107c9;display:grid;place-items:center;padding:18px;z-index:10;opacity:1;transition:opacity .25s}
+.modal.hidden{opacity:0;pointer-events:none;transform:none}
+.message{width:min(92vw,430px);max-height:85vh;overflow:auto;text-align:center;padding:25px 23px;border:1px solid #8e4567;border-radius:18px;background:linear-gradient(145deg,#260a1b,#09030b);box-shadow:0 0 45px #ed4e9655}
+.message .icon{font-size:48px;margin-bottom:8px}
+.message h2{font-size:27px;margin:6px 0 15px;color:#ffd2e6}
+.message p{font-size:15px;line-height:1.6;color:#f6e5ed;margin:10px 0}
+.message button{margin-top:14px;background:transparent;box-shadow:none}
+@media(max-width:520px){.hotspots button{font-size:8px;padding:8px 9px}.hotspots button:nth-child(3){top:42%}.hotspots button:nth-child(4){top:42%}.word{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas><div class="vignette"></div>
+<section class="screen" id="intro">
+ <div class="card">
+  <h1>Una Galaxia de<br>Amor para Ti</h1>
+  <div class="bunnies">🐰💕🐰</div>
+  <div class="sub">ME GUSTAS MI RANITA</div>
+  <button id="enter" type="button" onclick="document.getElementById('intro').classList.add('hidden');document.getElementById('universe').classList.add('active')">ENTRAR A NUESTRO UNIVERSO</button>
+ </div>
+</section>
+<section id="universe">
+ <div class="heading">Nuestro pequeño universo<small>UN LUGAR HECHO SOLO PARA TI</small></div>
+ <div class="words"><span class="word">TE AMO</span><span class="word">ME GUSTAS</span><span class="word">HERMOSA</span><span class="word">PERFECTA</span><span class="word">TE ADORO</span></div>
+ <div class="hotspots">
+  <button data-message="0">PARA TI ♡</button><button data-message="1">MI RANITA ♡</button>
+  <button data-message="2">MI PERSONA FAVORITA ♡</button><button data-message="3">MI HOGAR ♡</button>
+  <button data-message="4">MI ETERNIDAD ♡</button><button data-message="5">LO QUE SIENTO ♡</button>
+ </div>
+</section>
+<div class="modal hidden" id="modal"><article class="message"><div class="icon" id="icon">💗🌷</div><h2 id="title"></h2><div id="body"></div><button id="close">VOLVER A MI UNIVERSO ♥</button></article></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<script>
+const canvas=document.querySelector('#scene');
+let renderer,scene,camera,heart,particles=[],clock=new THREE.Clock();
+try{
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(innerWidth,innerHeight);
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,1000);
+ camera.position.set(0,0,42);
+ const ambient=new THREE.PointLight(0xff8ac8,2,100);ambient.position.set(0,12,25);scene.add(ambient);
+ const points=[];
+ // Silueta de corazón parametrizada y nube de partículas con profundidad.
+ for(let i=0;i<11500;i++){
+  const t=Math.random()*Math.PI*2;
+  const scale=Math.sqrt(Math.random());
+  const x=16*Math.pow(Math.sin(t),3);
+  const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  points.push(x*scale*.72,(y*scale*.72)+1.2,(Math.random()-.5)*5);
+ }
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
+ const mat=new THREE.PointsMaterial({color:0xff3999,size:.075,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false});
+ heart=new THREE.Points(geo,mat);heart.position.y=1.5;scene.add(heart);
+ // Polvo estelar alrededor del corazón.
+ const dustPos=[];for(let i=0;i<6500;i++){const a=Math.random()*Math.PI*2,r=8+Math.random()*27;dustPos.push(Math.cos(a)*r,(Math.random()-.5)*13,Math.sin(a)*r)}
+ const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dustPos,3));
+ const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xff7cbd,size:.045,transparent:true,opacity:.58,blending:THREE.AdditiveBlending}));scene.add(dust);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(13,.025,8,180),new THREE.MeshBasicMaterial({color:0xff2991,transparent:true,opacity:.35}));ring.rotation.x=Math.PI/2.5;ring.position.y=-3;scene.add(ring);
+ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(heart){heart.rotation.y=Math.sin(t*.22)*.16;heart.position.y=1.5+Math.sin(t*1.1)*.25;heart.material.size=.065+Math.sin(t*2)*.012;dust.rotation.y=t*.012;ring.rotation.z=t*.08}renderer.render(scene,camera)}
+ animate();
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+}catch(e){console.warn('Three.js no pudo iniciarse',e)}
+document.querySelector('#enter').addEventListener('click',()=>{document.querySelector('#intro').classList.add('hidden');document.querySelector('#universe').classList.add('active')});
+const messages=[
+['Para ti','🌷💗',['Me gustas de una manera que no sabía que podía sentir.','Me encanta escucharte incluso cuando hablamos de las cosas más pequeñas.','No eres pesada ni molesta jamás: tu voz y tu forma de ser son un regalo para mí.','Si pudiera elegir una y otra vez, volvería a encontrarte y volvería a elegirte.']],
+['Mi ranita preciosa','🐸💕',['Eres mi ranita favorita y una de las casualidades más bonitas de mi vida.','Me enamora tu sensibilidad, tu ternura y esa forma tan tuya de mirar el mundo.','No tienes que cambiar nada para merecer todo el cariño que siento por ti.','Quiero cuidarte sin apagar tus alas y acompañarte mientras descubres todo lo que puedes llegar a ser.']],
+['Mi persona favorita','🐰✨',['No necesito que seas perfecta para quererte, porque me encanta la persona real que eres.','Me gusta cuando hablas mucho, cuando te emocionas y cuando compartes conmigo tus pensamientos.','Tus días buenos y tus días difíciles merecen el mismo cariño.','Nunca tendrás que competir con nadie por un lugar en mi corazón: el tuyo es único.']],
+['Mi hogar','🏡🌙',['Hogar no siempre es un lugar; a veces es esa persona con la que puedes ser tú misma.','Quiero que conmigo puedas descansar, hablar, reír o guardar silencio sin miedo.','No quiero estar solamente cuando todo sea fácil: también quiero acompañarte cuando el mundo pese.','Ojalá construyamos recuerdos, sueños y una vida llena de pequeños momentos que sean nuestros.']],
+['Mi eternidad','🌌♾️',['No quiero prometerte un cuento perfecto, quiero construir contigo algo sincero.','Quiero seguir conociéndote incluso después de saberme de memoria tus gestos y tus historias.','Que nunca nos falten las ganas de escucharnos, respetarnos y volver a encontrarnos.','Si el tiempo nos regala muchos capítulos, mi deseo es vivirlos contigo, paso a paso.']],
+['Lo que siento por ti','💌💘',['Te amo por lo que eres, no por lo que puedas ofrecerme.','No estoy contigo por expectativas ni por momentos pasajeros: me importas tú, tu corazón y tu felicidad.','Quiero que te sientas querida, respetada, valorada y libre de ser exactamente quien eres.','Me gustas hoy, me gustas en tus días luminosos y también cuando no consigues ver tu propia luz.']]
+];
+document.querySelectorAll('[data-message]').forEach(b=>b.addEventListener('click',()=>{const m=messages[+b.dataset.message];document.querySelector('#icon').textContent=m[1];document.querySelector('#title').textContent=m[0];const body=document.querySelector('#body');body.replaceChildren(...m[2].map(line=>{const p=document.createElement('p');p.textContent=line;return p}));document.querySelector('#modal').classList.remove('hidden')}));
+document.querySelector('#close').addEventListener('click',()=>document.querySelector('#modal').classList.add('hidden'));
+document.querySelector('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.add('hidden')});
+</script>
+</body></html>
